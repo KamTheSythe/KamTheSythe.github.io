@@ -1,0 +1,119 @@
+/* genuinely at a fucking loss so i copied a lot of stuff and made a seperate css lol */
+
+/* top banner */
+.banner {
+	margin-bottom: 18px;
+	padding: 6px 12px;
+	border: 1px solid var(--red, #d62a1a);
+	background: rgba(214, 42, 26, 0.1);
+	color: var(--red-bright, #ff3b2e);
+	font-size: 14px;
+	letter-spacing: 2px;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+/* notice boxes also copied because i might change them */
+.notice,
+.notice-orange {
+	margin: 10px 10px;
+	padding: 8px 14px;
+	font-size: 16px;
+}
+
+.notice {
+	border: 2px solid var(--red, #d62a1a);
+	color: var(--red-bright, #ff3b2e);
+}
+
+.notice-orange {
+	border: 1px solid var(--orange, #ff8c1a);
+	color: var(--orange, #ff8c1a);
+}
+
+.notice b,
+.notice-orange b {
+	letter-spacing: 1px;
+}
+
+/* long list aka a registry for the epsilons */
+.registry {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 16px;
+}
+
+.registry th,
+.registry td {
+	padding: 5px 10px;
+	text-align: left;
+	border-bottom: 1px dotted var(--red-dark, #7a1d10);
+}
+
+.registry th {
+	color: var(--orange-dim, #c46a12);
+	font-size: 12px;
+	font-weight: normal;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	border-bottom: 1px solid var(--red, #d62a1a);
+}
+
+.registry tr:hover td {
+	background: rgba(255, 140, 26, 0.08);
+}
+
+/* copy pasted hazard labelesss */
+.hazard {
+	display: inline-block;
+	padding: 0 8px;
+	border: 1px solid var(--orange, #ff8c1a);
+	font-size: 14px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+.hazard-black {
+	background: #000;
+	font-weight: bold;
+}
+
+.hazard-red {
+	border-color: var(--red, #d62a1a);
+	background: var(--red, #d62a1a);
+	color: #000;
+	text-shadow: none;
+}
+
+.hazard-blue {
+  border-color: var(--blue, #1a8cff);
+  background: var(--blue, #1a8cff);
+  color: #000;
+  text-shadow: none;
+}
+
+.hazard-white {
+	border-color: var(--white, #ffffff);
+	background: var(--white, #ffffff);
+	color: #000;
+	text-shadow: none;
+}
+
+.hazard-mavet {
+	border: 1px dashed var(--red-bright, #ff3b2e);
+	color: var(--red-bright, #ff3b2e);
+  background: #000;
+	font-weight: bold;
+}
+
+.sections li {
+	margin-bottom: 4px;
+}
+/* fine print at the bottom of the page */
+.fine-print {
+	margin-top: 30px;
+	padding-top: 8px;
+	border-top: 1px dashed var(--red-dark, #7a1d10);
+	color: var(--orange-dim, #c46a12);
+	font-size: 14px;
+}

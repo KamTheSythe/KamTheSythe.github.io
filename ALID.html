@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,40 +8,53 @@
 	<link rel="stylesheet" type="text/css" href="style.css">
 </head>
 <body>
-
-	<div class="sidebar">
+ 
+	<button class="toggle" id="toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar">[ &lt;&lt; ]</button>
+ 
+	<button class="scan" id="scan" type="button">[ SCANLINES: ON ]</button>
+ 
+	<div class="sidebar" id="sidebar">
 	<div class="title"><b>Seven<br>Sisters</b><br>Facility<br>ALID</div>
 			<div class="subtitle">artificial<br>lifeform<br>internal<br>database</div>
-			<div class="subitle"> <b>SYS.DATE</b><p id="date"></p>
-			<script>
-const d = new Date();
-d.setFullYear(d.getFullYear() + 540);
-
-var datestring = d.getDate()  + "-" + (d.getMonth()+1) + "-" + d.getFullYear();
-
-document.getElementById("date").innerHTML = datestring;
-</script>
-</div>
-			<div class="profile">
+			<div class="clock">
+				<b>SYS.DATE//:</b>
+				<span id="date"></span>
+				<b>SYS.TIME//:</b>
+				<span id="time"></span>
+			</div>
 			
-			<p class="profile-desc">
-				<img src="img/user.gif">
-				<b>USER.LOG_IN//:AL_EPSILON_01</b> USER.STATUS//:non_applicable<br>
-				USER.LIFESIGNS//:unavailable
-				USER.METAINTELLIGENCE//:C̸̢̞̏͠Ó̶̧͜R̵̮̘̓̐R̴̹̤͛Ú̴̦P̶̢̥͝T̸̪̻̉
-			</p>
+			
+		<div class="profile">
+			<div class="profile-bar">!! INTRANET_INTRUSION !!</div>
+			<div class="profile-body">
+				<div class="profile-top">
+					<div class="avatar"><img src="img/user.gif" alt=""></div>
+					<div class="profile-name">
+						<b>USER.LOG_IN//:</b>
+						<span class="glitch" data-text="Simon Pierce">AL_EPSILON_01</span>
+					</div>
+				</div>
+				<div class="profile-desc">
+					<div><b>USER.STATUS//:</b><span class="scramble" data-text="non_applicable">non_applicable</span></div>
+					<div><b>USER.LIFESIGNS//:</b><span class="scramble" data-text="unavailable">unavailable</span></div>
+					<div><b>USER.METAINTELLIGENCE//:</b><span class="glitch" data-text="CORRUPT">Ć̷̙̳́̈́Ơ̶̡̄͛͊̄̊̕̚R̶̙̭͍̩͔͂̍̔͐͆R̴̘̺̄̍U̴̞̞͚̪̺̠̤̹̐P̴̮͉̙͇̼̄͂̅͗̎͝͝͝T̸͓͎͕͙̯̥̤̐͐̔̇̚͠</span></div>
+				</div>
+				<div class="profile-sys">
+					SYS//:FIREWALL_SAFETY_OVERRIDE
+				</div>
+			</div>
 		</div>
 		
-
-
-
-
+ 
+ 
+ 
+ 
 		<br>
 		<div class="subtitle"><b>SYS.DATA//:text.log.entries</b>
 			<div class="menu">
 			<a href="home.html" target="content">Home</a>
 			<a href="square1.html" target="content">Square 1</a>
-			<a href="wip.html" target="content">New Beginnings</a>
+			<a href="newbeginnings.html" target="content">New Beginnings</a>
 			</div>
 		</div>
 		<br>
@@ -67,11 +80,74 @@ document.getElementById("date").innerHTML = datestring;
 			<b>SYS.DATA//:misc</b>
 			<a href="wip.html" target="content">Seven Sisters Facility</a>
 			<a href="about.html" target="content">About</a>
-
+ 
 		</div>
+ 
+		<div class="prompt">ALID&gt; </div>
 	</div>
 	<div class="main">
-		<iframe src="home.html" name="content"></iframe>
+		<iframe src="home.html" name="content" title="Page content"></iframe>
 	</div>
+	<script>
+		// how many years into the future the facility is
+		const YEAR_OFFSET = 540;
+ 
+		const dateEl = document.getElementById("date");
+		const timeEl = document.getElementById("time");
+ 
+		function pad(n) {
+			return String(n).padStart(2, "0");
+		}
+ 
+		function updateClock() {
+			const now = new Date();
+			dateEl.textContent = (now.getFullYear() + YEAR_OFFSET) + "." + pad(now.getMonth() + 1) + "." + pad(now.getDate());
+			timeEl.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+		}
+ 
+		updateClock();
+		setInterval(updateClock, 1000);
+ 
+ 
+		// sidebar toggle
+		const toggle = document.getElementById("toggle");
+ 
+		function showSidebar(open) {
+			document.body.classList.toggle("collapsed", !open);
+			toggle.setAttribute("aria-expanded", open);
+			toggle.setAttribute("aria-label", open ? "Collapse sidebar" : "Expand sidebar");
+			toggle.innerHTML = open ? "[ &lt;&lt; ]" : "[ &gt;&gt; ]";
+		}
+ 
+		toggle.addEventListener("click", function () {
+			const open = document.body.classList.contains("collapsed");
+			showSidebar(open);
+			try { localStorage.setItem("alid-sidebar", open ? "open" : "closed"); } catch (e) {}
+		});
+ 
+		// whaat thhe heelll is localstorage even, catch data to local and use it to see if the sidebar is toggled, also if 700px or less toggle off
+		let saved = null;
+		try { saved = localStorage.getItem("alid-sidebar"); } catch (e) {}
+		showSidebar(saved ? saved === "open" : window.innerWidth > 700);
+ 
+ 
+		// scanlines button because legibility is important
+		const scan = document.getElementById("scan");
+ 
+		function showScanlines(on) {
+			document.body.classList.toggle("no-scanlines", !on);
+			scan.innerHTML = on ? "[ SCANLINES: ON ]" : "[ SCANLINES: OFF ]";
+		}
+ 
+		scan.addEventListener("click", function () {
+			const on = document.body.classList.contains("no-scanlines");
+			showScanlines(on);
+			try { localStorage.setItem("alid-scanlines", on ? "on" : "off"); } catch (e) {}
+		});
+ 
+		let savedScan = null;
+		try { savedScan = localStorage.getItem("alid-scanlines"); } catch (e) {}
+		showScanlines(savedScan !== "off");
+	</script>
 </body>
 </html>

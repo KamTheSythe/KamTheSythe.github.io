@@ -1,0 +1,344 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap");
+
+body {
+  margin: 0 auto;
+  padding: 24px 28px 40px;
+  background: #000;
+  color: #ff8c1a;
+  font-family: "Roboto Mono", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+a {
+  color: #ff8c1a;
+}
+
+a:hover {
+  background: #ff8c1a;
+  color: #000;
+}
+
+::selection {
+  background: #ff8c1a;
+  color: #000;
+}
+
+h1 {
+  margin: 4px 0;
+  font-size: 26px;
+  color: #ff3b2e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #7a1d10;
+}
+
+h2 {
+  margin-top: 30px;
+  color: #ff3b2e;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px dashed #7a1d10;
+}
+
+.breadcrumb,
+.from {
+  color: #c46a12;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.from {
+  margin-top: 0;
+  text-transform: none;
+}
+
+/* infobox stolen from scp */
+.infobox {
+  float: right;
+  width: 340px;
+  margin: 0 0 16px 22px;
+  border: 1px solid #ff8c1a;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+  background: #5c3208;
+}
+
+.infobox th,
+.infobox td {
+  padding: 4px 10px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 140, 26, 0.35);
+}
+
+.infobox th {
+  white-space: nowrap;
+  text-align: left;
+  font-weight: bold;
+  color: #ffb870;
+}
+
+.infobox td {
+  color: #ff8c1a;
+}
+
+.infobox-2 {
+  float: center;
+  width: 500px;
+  margin: 0 0 16px 22px;
+  border: 1px solid #ff8c1a;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+  background: #5c3208;
+}
+
+/* top of the box */
+.infobox .infobox-title {
+  white-space: normal;
+  padding: 6px 10px;
+  background: #ff8c1a;
+  color: #000;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* section header */
+.infobox .infobox-section {
+  white-space: normal;
+  padding: 3px 10px;
+  background: #7a1d10;
+  color: #ff8c1a;
+  font-size: 13px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.infobox .infobox-image {
+  padding: 8px;
+  background: #130805;
+  text-align: center;
+}
+
+.infobox-2 .infobox-2-title {
+  white-space: normal;
+  padding: 6px 10px;
+  background: #ff8c1a;
+  color: #000;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.infobox-2 .infobox-2-section {
+  white-space: normal;
+  padding: 3px 10px;
+  background: #7a1d10;
+  color: #ff8c1a;
+  font-size: 13px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.infobox-2 .infobox-2-image {
+  padding: 8px;
+  background: #130805;
+  text-align: center;
+}
+
+.infobox-caption {
+  margin-top: 6px;
+  color: #ffb870;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* label with border */
+.hazard {
+  display: inline-block;
+  padding: 0 10px;
+  border: 1px solid #ff8c1a;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hazard-black {
+	background: #000;
+	font-weight: bold;
+}
+
+.hazard-red {
+	border-color: var(--red, #d62a1a);
+	background: var(--red, #d62a1a);
+	color: #000;
+	text-shadow: none;
+}
+
+.hazard-blue {
+  border-color: var(--blue, #1a8cff);
+  background: var(--blue, #1a8cff);
+  color: #000;
+  text-shadow: none;
+}
+
+.hazard-white {
+	border-color: var(--white, #ffffff);
+	background: var(--white, #ffffff);
+	color: #000;
+	text-shadow: none;
+}
+
+.hazard-mavet {
+	border: 1px dashed var(--red-bright, #ff3b2e);
+	color: var(--red-bright, #ff3b2e);
+  background: #000;
+	font-weight: bold;
+}
+
+/* take screen, make it orange, give it scanlines */
+.screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  line-height: 0;
+  border: 1px solid #ff8c1a;
+  background: #000;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.25) brightness(1.2);
+}
+
+/* orange tint */
+.screen::before {
+  content: "";
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: #ff8c1a;
+  mix-blend-mode: multiply;
+}
+
+/* emulate a crt screen by forcing scanlines and a vignette */
+.screen::after {
+  content: "";
+  z-index: 3;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* animations */
+.roll {
+  z-index: 2;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 140, 26, 0.3), transparent);
+  animation: roll 5s linear infinite;
+}
+
+@keyframes roll {
+  0% { top: -30%; }
+  70%, 100% { top: 100%; }
+}
+
+/* toc is short for table of contents :333 */
+.toc {
+  display: inline-block;
+  min-width: 240px;
+  margin: 6px 0 10px;
+  padding: 6px 20px 8px;
+  border: 1px solid #7a1d10;
+  background: #130805;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.toc-title {
+  margin-bottom: 2px;
+  color: #ff3b2e;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+/* notice boxes similiar to terminal */
+.notice,
+.notice-orange,
+h2,
+h3 {
+  display: flow-root;
+}
+
+.notice,
+.notice-orange {
+  overflow-wrap: anywhere;
+}
+
+/* titles 3 */
+h3 {
+  margin-top: 26px;
+  color: #ff8c1a;
+  font-size: 18px;
+  letter-spacing: 1px;
+  border-bottom: 1px dotted #7a1d10;
+}
+
+/* text that is redacted but can be selected to be revealed */
+.redacted {
+  background: #ff8c1a;
+  color: #ff8c1a;
+}
+
+.notice {
+  padding: 6px 12px;
+  border: 2px solid #d62a1a;
+  color: #ff3b2e;
+}
+
+.notice-orange {
+  padding: 6px 12px;
+  border: 2px solid #ff8c1a;
+  color: #ff8c1a;
+}
+
+.categories {
+  clear: both;
+  margin-top: 30px;
+  padding: 4px 12px;
+  border: 1px solid #7a1d10;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 16px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll { display: none; }
+}
