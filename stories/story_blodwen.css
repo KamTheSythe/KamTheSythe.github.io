@@ -1,0 +1,428 @@
+:root {
+  --bg: #120d06;
+  --text: #f0b04a;
+  --text-strong: #ffd58a;
+  --muted: #b08040;
+  --accent: #ffc45c;
+  --accent-2: #6b4a1c;
+  --panel: #1b1309;
+ 
+  /* easier way to keep track of colors lol */
+  --voice-exidy: #8fe0a6;
+  --voice-warlock: #ee7b4f;
+  --voice-schwarz: #e6d58a;
+  --voice-blodwen: #d8d0c2; 
+ 
+  --glow: 0 0 6px rgba(255, 176, 60, 0.35);
+  --scanlines: 0.02;
+ 
+  --font-body: "Lucida Console", Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  --font-heading: "Lucida Console", Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  --font-mono: "Lucida Console", Consolas, Menlo, "DejaVu Sans Mono", monospace;
+ 
+  --page-width: 46rem;
+}
+ 
+/* can you tell im obsessed with scanlines */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, var(--scanlines)) 0,
+    rgba(0, 0, 0, var(--scanlines)) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+ 
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+ 
+* {
+  box-sizing: border-box;
+}
+ 
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  text-shadow: var(--glow);
+}
+ 
+/* page */
+ 
+#story {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+ 
+#story-header {
+  border-bottom: 2px solid var(--accent-2);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+ 
+#story-header h1 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--accent);
+}
+ 
+/* before interjector */
+#story-header h1::before {
+  content: "> ";
+  color: var(--muted);
+}
+ 
+#story-header .byline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+ 
+h2 {
+  margin: 3rem 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+ 
+hr.scene-break {
+  border: 0;
+  border-top: 1px dashed var(--accent-2);
+  margin: 2.5rem auto;
+  width: 40%;
+}
+ 
+/* add note */
+ 
+.log-note {
+  margin: 0 0 2.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+ 
+/* narrative interjections for turns */
+.gm-turn {
+  margin: 0;
+}
+
+hr.turn-break {
+  border: 0;
+  border-top: 1px solid var(--accent-2);
+  opacity: 0.5;
+  margin: 2.5rem 0;
+}
+ 
+/* narration */
+ 
+.paragraph {
+  margin: 0 0 1.25rem;
+}
+ 
+.description {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--accent-2);
+  color: var(--muted);
+  font-style: italic;
+}
+ 
+.emphasis {
+  margin: 2.25rem 0;
+  text-align: center;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--text-strong);
+}
+ 
+/* selected choice emphasis */
+ 
+.selected {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  color: var(--text-strong);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+ 
+.selected::before {
+  content: "Chosen";
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+ 
+/* to make it less confusing also list choices in a box  */
+ 
+.choices {
+  margin: 2rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--accent-2);
+}
+ 
+.choice {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.4rem 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid transparent;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+ 
+.choice .letter {
+  flex: 0 0 1.25rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: bold;
+}
+ 
+.choice.chosen {
+  border-left-color: var(--accent);
+  color: var(--text-strong);
+}
+ 
+/* dialogue */
+ 
+.dialogue {
+  margin: 0 0 1.25rem 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+ 
+.dialogue .speaker {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+ 
+/* character dialogue */
+.dialogue.warlock {
+  border-left-color: var(--voice-warlock);
+}
+.dialogue.warlock .speaker {
+  color: var(--voice-warlock);
+}
+ 
+.dialogue.schwarz {
+  border-left-color: var(--voice-schwarz);
+}
+.dialogue.schwarz .speaker {
+  color: var(--voice-schwarz);
+}
+ 
+/* dialogue right used for blodwen (sasha) */
+.dialogue.right {
+  margin: 0 1rem 1.25rem 3rem;
+  border-left: 0;
+  border-right: 3px solid var(--voice-blodwen);
+  padding-left: 0;
+  padding-right: 1rem;
+  text-align: right;
+}
+ 
+.dialogue.right .speaker {
+  color: var(--voice-blodwen);
+}
+ 
+/* specifically exidy, force mono font */
+ 
+.exidy {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-left: 3px solid var(--voice-exidy);
+  color: var(--voice-exidy);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+ 
+/* terminal entries  */
+ 
+.terminal {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+ 
+/* terminal log headers */
+.terminal .log-head {
+  margin: 1rem 0 0.25rem;
+  color: var(--accent);
+  font-weight: bold;
+}
+ 
+.terminal .log-head:first-child {
+  margin-top: 0;
+}
+ 
+.terminal .log-line {
+  margin: 0 0 0.25rem;
+}
+ 
+/* .who for log speakers */
+.terminal .who {
+  color: var(--accent);
+}
+ 
+/* aside terminal for ooc comments */
+.terminal .aside {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+ 
+/* emphasis terminal */
+.system {
+  margin: 1.5rem 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent-2);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: center;
+}
+ 
+/* as above but for the big sign that says DO NOT ENTER WARLOCK etc */
+.sign {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--accent-2);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+ 
+/* sashas comments */
+ 
+.player-turn {
+  margin: 2rem 0 0 2rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--panel);
+  border-right: 3px solid var(--voice-blodwen);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+ 
+.player-turn .who {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--voice-blodwen);
+  font-size: 0.8rem;
+  text-align: right;
+}
+ 
+.player-turn p {
+  margin: 0 0 0.75rem;
+}
+ 
+.player-turn p:last-child {
+  margin-bottom: 0;
+}
+ 
+/* chosen option */
+.player-turn .pick {
+  margin-top: 0.75rem;
+  text-align: right;
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-weight: bold;
+}
+ 
+.player-turn .pick::before {
+  content: "Chose ";
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: normal;
+  font-size: 0.8rem;
+}
+ 
+/* ock ick, though i cut out most of it */
+ 
+.ooc {
+  margin: 1.25rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+}
+ 
+/* finale */
+ 
+.ending {
+  margin: 3rem 0 1rem;
+  padding: 1.25rem 1rem;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  text-align: center;
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+ 
+/* footer */
+ 
+#story-footer {
+  clear: both;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--accent-2);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+ 
+#story-footer a {
+  color: var(--accent);
+}
+ 
+/* mobile */
+ 
+@media (max-width: 520px) {
+  .player-turn {
+    margin-left: 0.5rem;
+  }
+ 
+  .dialogue.right {
+    margin-left: 1rem;
+  }
+ 
+  .terminal {
+    font-size: 0.8rem;
+  }
+}
+ 

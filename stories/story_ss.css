@@ -1,0 +1,216 @@
+:root {
+  --bg: #0f0e0e;          
+  --text: #cfc5c5;        
+  --text-strong: #a00000; 
+  --muted: #e2bebe;       
+  --accent: #9e3c3c; 
+  --accent-2: #722323; 
+  --panel: #3a1818;
+
+  --font-body: Verdana, Geneva, Tahoma, sans-serif;
+  --font-heading: Verdana, Geneva, Tahoma, sans-serif;
+
+  --page-width: 42rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* page */
+
+#story {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+#story-header {
+  border-bottom: 2px solid var(--accent-2);
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+}
+
+#story-header h1 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+#story-header .byline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+h2 {
+  margin: 3rem 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+
+hr.scene-break {
+  border: 0;
+  border-top: 1px dashed var(--accent-2);
+  margin: 2.5rem auto;
+  width: 40%;
+}
+
+/* paragraphs */
+
+.paragraph {
+  margin: 0 0 1.25rem;
+}
+
+.paragraph.first::first-letter {
+  float: left;
+  margin: 0.1rem 0.5rem 0 0;
+  font-size: 3.2rem;
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+/* dialogue */
+
+.dialogue {
+  margin: 0 0 1rem 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid #00b7ff;
+}
+
+.dialogue .speaker {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.85rem;
+  color: #00b7ff;
+}
+
+/* dialogue right */
+.dialogue.right {
+  margin: 0 1rem 1rem 3rem;
+  border-left: 0;
+  border-right: 3px solid #a00000;
+  padding-left: 0;
+  padding-right: 1rem;
+  text-align: right;
+}
+
+.dialogue.right .speaker {
+  color: #a00000;
+}
+
+/* description */
+
+.description {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--accent-2);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* images if i put them here */
+
+.image {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.image img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--accent-2);
+}
+
+.image .caption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.image.small {
+  float: right;
+  width: 40%;
+  margin: 0.25rem 0 1rem 1.5rem;
+}
+
+/* emphasis */
+
+.emphasis {
+  margin: 2.5rem 0;
+  text-align: center;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--text-strong);
+}
+
+/* action for accent */
+
+.action {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+  color: var(--text-strong);
+}
+
+/* faint dialogue */
+
+.dialogue.faint {
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* epilogue */
+
+.epilogue {
+  margin: 2rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* footer if i ever use it */
+
+#story-footer {
+  clear: both;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--accent-2);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+#story-footer a {
+  color: var(--accent);
+}
+
+/* scaling for mobile */
+
+@media (max-width: 520px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .image.small {
+    float: none;
+    width: 100%;
+    margin: 1.5rem 0;
+  }
+
+  .dialogue.right {
+    margin-left: 1rem;
+  }
+}
