@@ -1,0 +1,178 @@
+body {
+  background: #1c2530;
+  color: #1a1a1a;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 14px;
+  margin: 0;
+}
+.wrap { 
+  max-width: 920px; 
+  margin: 0 auto; 
+  background: #c3d3e7;
+  min-height: 100vh;
+ }
+
+
+/* top banner */
+.banner {
+  background: #0a1a35;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 14px;
+  border-bottom: 4px solid #bcd6f5;
+}
+.banner .logo { 
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff; 
+}
+.banner .name { font-size: 22px; 
+  font-weight: bold; 
+  letter-spacing: 3px;
+}
+.banner .sub { 
+  font-size: 11px; 
+  letter-spacing: 1px; 
+  color: #bcd6f5; 
+}
+
+
+
+.content { 
+  padding: 20px;
+}
+h1 { font-size: 20px; color: #0a1a35; margin: 0 0 15px 0; text-transform: uppercase; letter-spacing: 1px; }
+h2 { font-size: 15px; color: #0a1a35; margin: 0 0 10px 0; text-transform: uppercase; }
+a { color: #0a1a35; }
+
+/* main profile */
+.profile {
+  display: flex;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid #9aa8b8;
+  border-top: 4px solid #0a1a35;
+  padding: 15px; margin-bottom: 20px;
+}
+.headshot {
+  width: 180px; height: 220px; flex-shrink: 0;
+  border: 2px solid #0a1a35;
+  background: #cfd6de;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11px;
+  color: #55626f;
+}
+.headshot img { width: 100%; height: 100%; object-fit: cover; }
+.intro { flex: 1; min-width: 0; }
+.basic-info { border-collapse: collapse; }
+.basic-info th, .basic-info td {
+   padding: 3px 14px 3px 0;
+   vertical-align: top;
+   text-align: left;
+}
+.basic-info th { 
+  color: #0a1a35;
+  font-weight: bold;
+}
+
+/* status colours, most unused*/
+.ok { color: #1d6b34; font-weight: bold; }
+.warn { color: #9a5b00; font-weight: bold; }
+.bad { color: #a11d1d; font-weight: bold; }
+.notice {
+  border: 2px solid #a11d1d;
+  color: #a11d1d;
+  background: #fff;
+  padding: 8px 12px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 3px; }
+.tabs button {
+  background: #b6c2d0;
+  color: #1a1a1a;
+  border: 1px solid #9aa8b8;
+  border-bottom: none;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.tabs button.active {
+  background: #0a1a35;
+  color: #fff;
+  border-color: #0a1a35;
+}
+.tab-content {
+  display: none; 
+  background: #fff;
+  border: 1px solid #9aa8b8; 
+  padding: 15px;
+}
+
+
+.tab-content.active { display: block; }
+.tab-content h2 { border-bottom: 1px solid #9aa8b8;
+  padding-bottom: 5px;
+  margin-top: 20px;
+}
+.tab-content h2:first-child { margin-top: 0; }
+.tab-content table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+.tab-content td, .tab-content th {
+   border-bottom: 1px solid #d3dae2;
+   padding: 7px 10px 7px 0;
+   vertical-align: top;
+  text-align: left;
+}
+.tab-content th { color: #0a1a35; font-weight: bold; width: 30%; }
+.tab-content tr.hd th { width: auto; }
+.tab-content ul, .tab-content ol { margin: 4px 0; padding-left: 22px; }
+.scroll { overflow-x: auto; }
+
+/* redacted text, unused ithink lol */
+.redact { background: #0a1a35; color: #0a1a35; user-select: none; padding: 0 3px; }
+.redact:hover { background: transparent; color: inherit; }
+
+
+/* expandable logs  */
+details.log { border: 1px solid #9aa8b8;
+  background: #f3f6f9;
+  margin-bottom: 6px;
+}
+details.log summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-weight: bold;
+  color: #0a1a35;
+}
+details.log summary:hover { background: #dde5ee; }
+details.log[open] summary { background: #0a1a35; color: #fff; }
+details.log > p {
+  margin: 0;
+  padding: 10px 12px;
+  border-top: 1px solid #9aa8b8;
+  background: #fff;
+}
+
+.footer {
+  margin: 0 20px 20px; 
+  padding-top: 10px;
+  border-top: 1px solid #9aa8b8;
+  font-size: 11px; 
+  color: #55626f;
+}
+
+@media (max-width: 600px) {
+  .profile { flex-direction: column; }
+  .bar-row { grid-template-columns: 110px 1fr 40px; }
+}

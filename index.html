@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kam's File Browser</title>
+<style>
+  body {
+    background: #000;
+    color: #ff8c1a;
+    font-family: "Courier New", monospace;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    color: #ff2a1a;
+    font-size: 1.2em;
+    border-bottom: 1px solid #ff2a1a;
+    padding-bottom: 6px;
+  }
+  .path {
+    color: #ff2a1a;
+    margin-bottom: 12px;
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 16px 0;
+  }
+  li {
+    padding: 2px 0;
+  }
+  ul ul {
+    padding-left: 24px;
+  }
+  a {
+    color: #ff8c1a;
+    text-decoration: none;
+  }
+  a:hover {
+    background: #ff8c1a;
+    color: #000;
+  }
+  .folder {
+    color: #ff2a1a;
+  }
+  .footer {
+    margin-top: 24px;
+    color: #884400;
+    font-size: 0.85em;
+  }
+</style>
+</head>
+<body>
+
+<h1>KAM'S FILE BROWSER</h1>
+<div class="path">C:\> DIR</div>
+
+<ul>
+  <li>[FILE] <a href="alid.html">alid.html</a></li>
+  <li>[FILE] ntos.html [WORK IN PROGRESS]</li>
+
+  <li class="folder">[DIR]  alid/
+    <ul>
+      <li>[FILE] <a href="alid/hecatoncheires.html">hecatoncheires.html</a></li>
+      <li>[FILE] <a href="alid/square1.html">square1.html</a></li>
+    </ul>
+  </li>
+
+  <li class="folder">[DIR]  stories/
+    <ul>
+      <li>[FILE] <a href="stories/saving-exidy.html">saving-exidy.html</a></li>
+      <li>[FILE] <a href="stories/the-pit.html">the-pit.html</a></li>
+    </ul>
+  </li>
+
+  <li class="folder">[DIR]  dossier/
+   <ul>
+    <li>[FILE] dossier-elise_bard.html [WORK IN PROGRESS]</li>
+    <li>[FILE] dossier-sacrifices_self.html [WORK IN PROGRESS]</li>
+    <li>[FILE] <a href="dossier/dossier-hctn.html">dossier-hctn.html</a></li>
+    </ul>
+  </li>
+</ul>
+
+<div class="footer">9 files, 3 directories</div>
+
+</body>
+</html>

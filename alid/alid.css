@@ -282,6 +282,8 @@ body.collapsed .toggle {
 @keyframes sweep {
 	to { top: 100%; }
 }
+
+}
  
 @keyframes glitch-a {
 	0%, 86%, 100% { clip-path: inset(0 0 100% 0); transform: translateX(0); }
